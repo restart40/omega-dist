@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OMEGA · Panel de Control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/panel.css">
+</head>
+<body data-loading>
+  <!-- Loader (versión abreviada) -->
+  <div id="loader" class="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <span id="loader-word" class="loader-word">OMEGA</span>
+      <div class="loader-bar"><div id="loader-fill" class="loader-fill"></div></div>
+      <span id="loader-count" class="loader-count">000</span>
+    </div>
+  </div>
+
+  <!-- Cursor instrumento -->
+  <div id="cursor" class="cursor" aria-hidden="true">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+  </div>
+
+  <main class="panel">
+    <!-- Header minimal -->
+    <header class="panel-header">
+      <a href="/" class="panel-back" aria-label="Volver a OMEGA">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <span>OMEGA</span>
+      </a>
+      <h1 class="panel-title">PANEL DE CONTROL</h1>
+      <div class="panel-status" id="panel-status">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">Verificando servicios...</span>
+      </div>
+    </header>
+
+    <!-- Organismo vivo (canvas reutilizado) -->
+    <section class="panel-organism" aria-label="Organismo OMEGA - estado visual">
+      <canvas id="organism" class="organism-canvas"></canvas>
+      <div class="organism-overlay">
+        <div class="organism-core-label">NÚCLEO</div>
+      </div>
+    </section>
+
+    <!-- Grid de servicios -->
+    <section class="panel-grid" aria-label="Estado de servicios">
+      <div class="service-plate" data-service="nicolles-catalogo" data-port="8000">
+        <div class="service-header">
+          <span class="service-name">NICOLLES Catálogo</span>
+          <span class="service-port">:8000</span>
+        </div>
+        <div class="service-meta">
+          <span class="service-desc">Catálogo web WhatsApp</span>
+          <span class="service-badge">NICOLLES</span>
+        </div>
+        <div class="service-status">
+          <span class="status-indicator" aria-live="polite"></span>
+          <span class="status-text">Verificando...</span>
+        </div>
+        <a href="http://localhost:8000" target="_blank" rel="noopener" class="service-link" id="link-nicolles-catalogo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Abrir
+        </a>
+      </div>
+
+      <div class="service-plate" data-service="nicolles-msc2" data-port="3000">
+        <div class="service-header">
+          <span class="service-name">NICOLLES MSC2</span>
+          <span class="service-port">:3000</span>
+        </div>
+        <div class="service-meta">
+          <span class="service-desc">Frontend Shadowbroker (Vite)</span>
+          <span class="service-badge">VITE</span>
+        </div>
+        <div class="service-status">
+          <span class="status-indicator" aria-live="polite"></span>
+          <span class="status-text">Verificando...</span>
+        </div>
+        <a href="http://localhost:3000" target="_blank" rel="noopener" class="service-link" id="link-nicolles-msc2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Abrir
+        </a>
+      </div>
+
+      <div class="service-plate" data-service="shadowbroker" data-port="27015">
+        <div class="service-header">
+          <span class="service-name">Shadowbroker</span>
+          <span class="service-port">:27015</span>
+        </div>
+        <div class="service-meta">
+          <span class="service-desc">OSINT Dashboard (Rust)</span>
+          <span class="service-badge warning">REQUIERE RUST</span>
+        </div>
+        <div class="service-status">
+          <span class="status-indicator" aria-live="polite"></span>
+          <span class="status-text">Verificando...</span>
+        </div>
+        <a href="http://localhost:27015" target="_blank" rel="noopener" class="service-link" id="link-shadowbroker">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Abrir
+        </a>
+      </div>
+
+      <div class="service-plate" data-service="fooocus" data-port="11434">
+        <div class="service-header">
+          <span class="service-name">Fooocus</span>
+          <span class="service-port">:11434</span>
+        </div>
+        <div class="service-meta">
+          <span class="service-desc">Generación imágenes IA</span>
+          <span class="service-badge warning">REQUIERE GPU/CONDA</span>
+        </div>
+        <div class="service-status">
+          <span class="status-indicator" aria-live="polite"></span>
+          <span class="status-text">Verificando...</span>
+        </div>
+        <a href="http://localhost:11434" target="_blank" rel="noopener" class="service-link" id="link-fooocus">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Abrir
+        </a>
+      </div>
+
+      <div class="service-plate" data-service="guideon-computer-use" data-port="5000">
+        <div class="service-header">
+          <span class="service-name">GUIDEON Computer Use</span>
+          <span class="service-port">:5000</span>
+        </div>
+        <div class="service-meta">
+          <span class="service-desc">Agente Windows vía MCP</span>
+          <span class="service-badge">MCP</span>
+        </div>
+        <div class="service-status">
+          <span class="status-indicator" aria-live="polite"></span>
+          <span class="status-text">Verificando...</span>
+        </div>
+        <a href="http://localhost:5000" target="_blank" rel="noopener" class="service-link" id="link-guideon-computer-use">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Abrir
+        </a>
+      </div>
+
+      <div class="service-plate" data-service="pypi-feed" data-port="8123">
+        <div class="service-header">
+          <span class="service-name">PyPI Feed</span>
+          <span class="service-port">:8123</span>
+        </div>
+        <div class="service-meta">
+          <span class="service-desc">Índice paquetes privados</span>
+          <span class="service-badge">PYPI</span>
+        </div>
+        <div class="service-status">
+          <span class="status-indicator" aria-live="polite"></span>
+          <span class="status-text">Verificando...</span>
+        </div>
+        <a href="http://localhost:8123" target="_blank" rel="noopener" class="service-link" id="link-pypi-feed">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Abrir
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer minimal -->
+    <footer class="panel-footer">
+      <p>OMEGA · Panel de control · Verificación local cada 10s</p>
+      <p class="panel-hint">Los enlaces solo funcionan abriendo este archivo en local (file:// o servidor local)</p>
+    </footer>
+  </main>
+
+  <script src="/js/organism.js"></script>
+  <script src="/js/panel.js"></script>
+</body>
+</html>

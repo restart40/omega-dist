@@ -1,0 +1,224 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="OMEGA — Un organismo digital: memoria persistente, inteligencia OSINT, automatización total y agentes paralelos. Un solo comando lo despierta.">
+  <meta name="theme-color" content="#030308">
+  <title>OMEGA — El Organismo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-loading>
+
+  <!-- RITUAL DE CARGA -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-word" id="loader-word">MEMORIA</div>
+    <div class="loader-count" id="loader-count">000</div>
+    <div class="loader-bar"><div class="loader-fill" id="loader-fill"></div></div>
+  </div>
+
+  <!-- CURSOR INSTRUMENTO -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+  </div>
+
+  <!-- ORGANISMO: canvas fijo de fondo -->
+  <canvas id="organism" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- NAVEGACIÓN MÍNIMA -->
+  <header class="nav" role="banner">
+    <a class="nav-mark" href="#top" aria-label="OMEGA inicio">Ω</a>
+    <nav class="nav-index" aria-label="Secciones">
+      <a href="#organos" data-nav="01">Órganos</a>
+      <a href="#circuito" data-nav="02">Circuito</a>
+      <a href="#activacion" data-nav="03">Activación</a>
+      <a href="/panel.html" data-nav="04">Panel</a>
+    </nav>
+    <div class="nav-vitals" aria-hidden="true">
+      <span class="vital-dot"></span><span class="vital-txt">vivo</span>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ACTO I · LLEGADA -->
+    <section class="hero scene" id="hero">
+      <p class="hero-eyebrow reveal">Ecosistema autónomo · operación continua</p>
+      <h1 class="hero-title" id="hero-title">
+        <span class="ht-line"><span class="ht-inner">UNA MÁQUINA</span></span>
+        <span class="ht-line ht-indent"><span class="ht-inner">QUE SE</span></span>
+        <span class="ht-line ht-accent"><span class="ht-inner">RECUERDA<i class="ht-cursor-blink">_</i></span></span>
+      </h1>
+      <div class="hero-foot">
+        <p class="hero-sub reveal">
+          Memoria que no se borra al cerrar la sesión. Ojos puestos sobre el planeta.
+          Manos que operan Windows y la web. Agentes que trabajan en paralelo.
+          No es una caja de herramientas: es un organismo.
+        </p>
+        <div class="hero-hint reveal" aria-hidden="true">
+          <span class="hint-ring"></span>
+          <span>mantén pulsado el núcleo</span>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true">
+        <span class="cue-line"></span><span class="cue-txt">descender</span>
+      </div>
+    </section>
+
+    <!-- ACTO II · MANIFIESTO -->
+    <section class="manifesto scene" id="manifiesto">
+      <p class="manifesto-text" id="manifesto-text">
+        Toda sesión termina y todo contexto se evapora. Los agentes olvidan,
+        los datos se dispersan, el trabajo se repite. OMEGA existe para romper
+        ese ciclo: un núcleo de memoria vectorial conectado por fibras vivas
+        a cada órgano del sistema.
+      </p>
+    </section>
+
+    <!-- ACTO III · ÓRGANOS -->
+    <section class="organs" id="organos">
+      <header class="organs-head">
+        <span class="sec-tag mono">01 / ÓRGANOS</span>
+        <h2 class="sec-title">Cinco fibras,<br>un mismo cuerpo.</h2>
+      </header>
+
+      <article class="organ" data-organ="memoria" data-node="0">
+        <div class="organ-num" aria-hidden="true">M·01</div>
+        <div class="organ-body">
+          <h3 class="organ-name">Memoria</h3>
+          <p class="organ-desc">
+            Base vectorial local que captura conocimiento de cada sesión sin pedir permiso.
+            Lo aprendido ayer responde hoy. La memoria no es un archivo: es tejido.
+          </p>
+          <dl class="organ-data mono">
+            <div><dt>almacén</dt><dd>Turso/libSQL · vectores</dd></div>
+            <div><dt>captura</dt><dd>automática</dd></div>
+            <div><dt>núcleo</dt><dd>latiendo</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="organ organ-flip" data-organ="inteligencia" data-node="1">
+        <div class="organ-num" aria-hidden="true">I·02</div>
+        <div class="organ-body">
+          <h3 class="organ-name">Inteligencia</h3>
+          <p class="organ-desc">
+            Shadowbroker vigila en tiempo real: vuelos, buques, satélites, sismos,
+            incendios, mercados y conflictos. Más de cien fuentes convertidas en un solo campo de visión.
+          </p>
+          <dl class="organ-data mono">
+            <div><dt>fuentes</dt><dd>100+ servicios</dd></div>
+            <div><dt>puerto</dt><dd>8000</dd></div>
+            <div><dt>capas</dt><dd>9 activas</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="organ" data-organ="manipulacion" data-node="2">
+        <div class="organ-num" aria-hidden="true">H·03</div>
+        <div class="organ-body">
+          <h3 class="organ-name">Manos</h3>
+          <p class="organ-desc">
+            Control nativo de Windows —ventanas, teclado, OCR, capturas, diálogos—
+            y de la web completa con Playwright. Lo que un humano toca, el organismo lo alcanza.
+          </p>
+          <dl class="organ-data mono">
+            <div><dt>windows</dt><dd>22 herramientas</dd></div>
+            <div><dt>web</dt><dd>30+ herramientas</dd></div>
+            <div><dt>puertos</dt><dd>10789 · 8931</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="organ organ-flip" data-organ="enjambre" data-node="3">
+        <div class="organ-num" aria-hidden="true">A·04</div>
+        <div class="organ-body">
+          <h3 class="organ-name">Enjambre</h3>
+          <p class="organ-desc">
+            Cinco agentes en paralelo —planificador, constructor, verificador, investigador, revisor—
+            encadenados por dependencias. El trabajo se reparte solo y se valida solo.
+          </p>
+          <dl class="organ-data mono">
+            <div><dt>agentes</dt><dd>5 tipos</dd></div>
+            <div><dt>cadena</dt><dd>codex → claude</dd></div>
+            <div><dt>runtime</dt><dd>node 20 aislado</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="organ" data-organ="imagen" data-node="4">
+        <div class="organ-num" aria-hidden="true">G·05</div>
+        <div class="organ-body">
+          <h3 class="organ-name">Imagen</h3>
+          <p class="organ-desc">
+            Fooocus con SDXL genera en local, react-bits aporta 180 componentes animados
+            y mil habilidades oficiales amplían el alcance. El diseño también es órgano.
+          </p>
+          <dl class="organ-data mono">
+            <div><dt>motor</dt><dd>SDXL local</dd></div>
+            <div><dt>componentes</dt><dd>180+</dd></div>
+            <div><dt>skills</dt><dd>1000+</dd></div>
+          </dl>
+        </div>
+      </article>
+    </section>
+
+    <!-- ACTO IV · CIRCUITO -->
+    <section class="circuit scene" id="circuito">
+      <span class="sec-tag mono">02 / CIRCUITO</span>
+      <h2 class="sec-title">Un pulso,<br>todo el cuerpo.</h2>
+      <ol class="circuit-flow" aria-label="Secuencia de arranque">
+        <li class="flow-step">
+          <span class="flow-key mono">$01</span>
+          <span class="flow-cmd mono">.\start-omega.ps1</span>
+          <span class="flow-note">Un script despierta los seis servicios en orden.</span>
+        </li>
+        <li class="flow-step">
+          <span class="flow-key mono">$02</span>
+          <span class="flow-cmd mono">health-check</span>
+          <span class="flow-note">Cada puerto responde o el fallo se nombra.</span>
+        </li>
+        <li class="flow-step">
+          <span class="flow-key mono">$03</span>
+          <span class="flow-cmd mono">organism online</span>
+          <span class="flow-note">Memoria, ojos, manos y enjambre laten juntos.</span>
+        </li>
+      </ol>
+      <p class="circuit-stack mono">
+        python · fastapi · uvicorn &nbsp;/&nbsp; node · vite &nbsp;/&nbsp;
+        libsql · vectores &nbsp;/&nbsp; playwright &nbsp;/&nbsp; sdxl &nbsp;/&nbsp; html · css · js puro
+      </p>
+    </section>
+
+    <!-- ACTO V · ACTIVACIÓN -->
+    <section class="activation scene" id="activacion">
+      <span class="sec-tag mono">03 / ACTIVACIÓN</span>
+      <h2 class="sec-title activation-title">Despiértalo.</h2>
+      <button class="cmd" id="copy-cmd" type="button" aria-label="Copiar comando de arranque">
+        <span class="cmd-prompt mono">&gt;</span>
+        <span class="cmd-text mono">.\start-omega.ps1</span>
+        <span class="cmd-copy mono" id="cmd-copy-label">copiar</span>
+      </button>
+      <p class="activation-note">
+        Siete repositorios. Seis servicios. Mil habilidades.
+        Todo corre en tu máquina, sin nube obligatoria ni cuota mensual.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span class="mono">OMEGA</span>
+    <span class="foot-sep" aria-hidden="true">—</span>
+    <span>organismo de desarrollo autónomo</span>
+  </footer>
+
+  <script src="js/organism.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

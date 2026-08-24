@@ -1,0 +1,333 @@
+/* ============================================================
+   OMEGA · EL ORGANISMO — Sistema visual
+   Tokens · Tipografía · Layout · Estados · Responsive
+   ============================================================ */
+
+/* ---------- TOKENS ---------- */
+:root {
+  /* color */
+  --void:    #030308;
+  --carbon:  #0A0A12;
+  --line:    rgba(232,230,240,.10);
+  --bone:    #E8E6F0;
+  --ash:     #8A879C;
+  --dim:     #55526A;
+  --violet:  #7C3AED;
+  --violet-hi:#9D6BFF;
+  --cyan:    #06B6D4;
+  --pulse:   #10B981;
+
+  /* tipo */
+  --f-display:"Space Grotesk", sans-serif;
+  --f-body:"Inter", sans-serif;
+  --f-mono:"JetBrains Mono", monospace;
+
+  /* movimiento (masas) */
+  --m-fast:.25s;
+  --m-ui:.5s;
+  --m-scene:.9s;
+  --m-cinematic:1.4s;
+  --e-out:cubic-bezier(.16,1,.3,1);
+  --e-heavy:cubic-bezier(.7,0,.2,1);
+
+  /* espacio */
+  --gut:clamp(20px,5vw,72px);
+  --z-bg:0; --z-content:2; --z-nav:50; --z-loader:100; --z-cursor:200;
+}
+
+/* ---------- BASE ---------- */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+html:focus-within{scroll-behavior:smooth}
+body{
+  background:var(--void);
+  color:var(--bone);
+  font-family:var(--f-body);
+  font-weight:300;
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body[data-loading]{overflow:hidden;height:100vh}
+::selection{background:var(--violet);color:#fff}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--violet-hi);outline-offset:4px;border-radius:2px}
+.mono{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em}
+
+/* ---------- CAPAS DE FONDO ---------- */
+#organism{position:fixed;inset:0;width:100%;height:100%;z-index:var(--z-bg);display:block}
+.grain{
+  position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+  animation:grain 9s steps(6) infinite;
+}
+@keyframes grain{
+  0%,100%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)}
+  40%{transform:translate(2%,-3%)} 60%{transform:translate(-2%,-2%)} 80%{transform:translate(3%,3%)}
+}
+
+/* ---------- RITUAL DE CARGA ---------- */
+.loader{position:fixed;inset:0;z-index:var(--z-loader);background:var(--void);
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity var(--m-cinematic) var(--e-out),visibility var(--m-cinematic)}
+.loader.done{opacity:0;visibility:hidden}
+.loader-word{
+  font-family:var(--f-display);font-weight:500;
+  font-size:clamp(1.4rem,4vw,2.6rem);letter-spacing:.42em;text-indent:.42em;
+  color:var(--bone);animation:word-in .7s var(--e-out) both;
+}
+@keyframes word-in{from{opacity:0;letter-spacing:.6em}to{opacity:1}}
+.loader-count{
+  position:absolute;right:var(--gut);bottom:calc(var(--gut) + 14px);
+  font-family:var(--f-mono);font-size:.75rem;color:var(--dim);letter-spacing:.15em;
+}
+.loader-bar{position:absolute;left:0;bottom:0;width:100%;height:1px;background:rgba(255,255,255,.08)}
+.loader-fill{height:100%;width:0;background:var(--bone)}
+
+/* ---------- CURSOR INSTRUMENTO ---------- */
+.cursor{position:fixed;top:0;left:0;z-index:var(--z-cursor);pointer-events:none;mix-blend-mode:difference}
+.cursor-dot,.cursor-ring{position:absolute;top:0;left:0;border-radius:50%;
+  transform:translate(-50%,-50%);will-change:transform}
+.cursor-dot{width:6px;height:6px;background:#fff}
+.cursor-ring{width:34px;height:34px;border:1px solid rgba(255,255,255,.55);
+  transition:width var(--m-fast) var(--e-out),height var(--m-fast) var(--e-out),
+             border-color var(--m-fast),background var(--m-fast)}
+.cursor.is-link .cursor-ring{width:56px;height:56px;border-color:#fff}
+.cursor.is-hold .cursor-ring{background:rgba(255,255,255,.18);width:64px;height:64px}
+@media (hover:none){.cursor{display:none}}
+
+/* ---------- NAV ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:var(--z-nav);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px var(--gut);
+  opacity:0;transform:translateY(-12px);
+  transition:opacity var(--m-scene) var(--e-out) .2s,transform var(--m-scene) var(--e-out) .2s;
+}
+body.ready .nav{opacity:1;transform:none}
+.nav-mark{
+  font-family:var(--f-display);font-weight:700;font-size:1.5rem;line-height:1;
+  transition:color var(--m-fast);
+}
+.nav-mark:hover{color:var(--violet-hi)}
+.nav-index{display:flex;gap:clamp(16px,3vw,40px)}
+.nav-index a{
+  font-family:var(--f-mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ash);position:relative;padding:6px 0;transition:color var(--m-fast);
+}
+.nav-index a::after{
+  content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;
+  background:var(--bone);transform:scaleX(0);transform-origin:right;
+  transition:transform var(--m-ui) var(--e-out);
+}
+.nav-index a:hover{color:var(--bone)}
+.nav-index a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-vitals{display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:.68rem;
+  letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+.vital-dot{width:7px;height:7px;border-radius:50%;background:var(--pulse);
+  animation:vital 2.6s ease-in-out infinite}
+@keyframes vital{0%,100%{opacity:.35;box-shadow:0 0 0 0 rgba(16,185,129,0)}
+  50%{opacity:1;box-shadow:0 0 12px 2px rgba(16,185,129,.35)}}
+
+/* ---------- ESCENAS ---------- */
+main{position:relative;z-index:var(--z-content)}
+.scene{min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  padding:calc(var(--gut) * 2.4) var(--gut)}
+
+.sec-tag{color:var(--dim);text-transform:uppercase;display:block;margin-bottom:clamp(24px,4vh,48px)}
+.sec-tag b{color:var(--violet-hi);font-weight:400}
+
+/* ---------- HERO ---------- */
+.hero{justify-content:center;position:relative}
+.hero-eyebrow{
+  font-family:var(--f-mono);font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--ash);margin-bottom:clamp(28px,5vh,56px);
+}
+.hero-title{
+  font-family:var(--f-display);font-weight:700;
+  font-size:clamp(3.2rem,12.5vw,11.5rem);
+  line-height:.92;letter-spacing:-.04em;text-transform:uppercase;
+  user-select:none;
+}
+.ht-line{display:block;overflow:hidden}
+.ht-inner{display:inline-block;transform:translateY(110%);
+  transition:transform 1.2s var(--e-out)}
+.ht-line:nth-child(2) .ht-inner{transition-delay:.12s}
+.ht-line:nth-child(3) .ht-inner{transition-delay:.24s}
+body.ready .ht-inner{transform:translateY(0)}
+.ht-indent{padding-left:clamp(2rem,10vw,11rem)}
+.ht-accent .ht-inner{color:transparent;-webkit-text-stroke:1.5px var(--violet-hi)}
+.ht-cursor-blink{font-style:normal;-webkit-text-stroke:0;color:var(--violet-hi);
+  animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.hero-foot{display:flex;flex-wrap:wrap;gap:clamp(28px,6vw,90px);
+  align-items:flex-end;margin-top:clamp(36px,7vh,84px)}
+.hero-sub{max-width:44ch;color:var(--ash);font-size:clamp(.95rem,1.4vw,1.1rem)}
+.hero-sub strong{color:var(--bone);font-weight:500}
+.hero-hint{display:flex;align-items:center;gap:12px;
+  font-family:var(--f-mono);font-size:.68rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--dim)}
+.hint-ring{width:38px;height:38px;border:1px solid var(--dim);border-radius:50%;position:relative}
+.hint-ring::before{content:"";position:absolute;inset:-1px;border-radius:50%;
+  border:1px solid var(--violet);animation:hint-pulse 2.4s var(--e-out) infinite}
+@keyframes hint-pulse{from{transform:scale(.45);opacity:1}to{transform:scale(1.35);opacity:0}}
+
+.scroll-cue{position:absolute;left:var(--gut);bottom:28px;display:flex;align-items:center;gap:14px;
+  font-family:var(--f-mono);font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:var(--dim)}
+.cue-line{width:1px;height:52px;background:var(--line);position:relative;overflow:hidden}
+.cue-line::after{content:"";position:absolute;left:0;top:-50%;width:100%;height:50%;
+  background:var(--bone);animation:cue 2s var(--e-heavy) infinite}
+@keyframes cue{to{top:110%}}
+
+.reveal{opacity:0;transform:translateY(24px);
+  transition:opacity 1s var(--e-out),transform 1s var(--e-out)}
+body.ready .reveal{opacity:1;transform:none}
+body.ready .hero-foot .reveal:nth-child(2){transition-delay:.35s}
+
+/* ---------- MANIFIESTO ---------- */
+.manifesto{justify-content:center;text-align:left}
+.manifesto-text{
+  max-width:22ch;
+  font-family:var(--f-display);font-weight:500;
+  font-size:clamp(1.7rem,4.6vw,3.9rem);
+  line-height:1.18;letter-spacing:-.02em;
+  color:var(--dim);
+}
+.manifesto-text .w{transition:color .5s var(--e-out)}
+.manifesto-text .w.on{color:var(--bone)}
+
+/* ---------- ÓRGANOS ---------- */
+.organs{padding:clamp(80px,16vh,180px) 0 clamp(60px,10vh,120px)}
+.organs-head{padding:0 var(--gut);margin-bottom:clamp(70px,13vh,150px)}
+.sec-title{
+  font-family:var(--f-display);font-weight:700;text-transform:uppercase;
+  font-size:clamp(2.4rem,7vw,6rem);line-height:.95;letter-spacing:-.03em;
+}
+
+.organ{
+  position:relative;
+  padding:clamp(70px,13vh,140px) var(--gut);
+  border-top:1px solid var(--line);
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  gap:clamp(30px,6vw,90px);align-items:end;
+  min-height:62svh;
+}
+.organ-flip .organ-body{order:-1}
+.organ-num{
+  grid-column:1/-1;
+  font-family:var(--f-display);font-weight:700;
+  font-size:clamp(4.5rem,17vw,17rem);line-height:.8;letter-spacing:-.05em;
+  color:transparent;-webkit-text-stroke:1px rgba(124,58,237,.28);
+  pointer-events:none;user-select:none;
+  margin-bottom:clamp(-30px,-3vw,-60px);
+}
+.organ-name{
+  font-family:var(--f-display);font-weight:700;text-transform:uppercase;
+  font-size:clamp(2rem,4.6vw,3.8rem);line-height:1;letter-spacing:-.02em;
+  margin-bottom:20px;
+}
+.organ-desc{color:var(--ash);max-width:46ch;margin-bottom:30px}
+.organ-data{display:grid;gap:10px;border-left:1px solid var(--violet);padding-left:18px}
+.organ-data div{display:flex;justify-content:space-between;gap:16px;max-width:380px}
+.organ-data dt{color:var(--dim);letter-spacing:.12em;text-transform:uppercase}
+.organ-data dd{color:var(--bone);letter-spacing:.06em}
+
+/* entrada de órganos */
+.organ .organ-name,.organ .organ-desc,.organ .organ-data{
+  opacity:0;transform:translateY(34px);
+  transition:opacity .9s var(--e-out),transform .9s var(--e-out);
+}
+.organ.seen .organ-name{opacity:1;transform:none}
+.organ.seen .organ-desc{opacity:1;transform:none;transition-delay:.12s}
+.organ.seen .organ-data{opacity:1;transform:none;transition-delay:.24s}
+
+/* hover del órgano: la fibra responde */
+.organ-name{position:relative;display:inline-block;transition:color var(--m-ui) var(--e-out)}
+.organ.seen .organ-name:hover{color:var(--violet-hi)}
+
+/* ---------- CIRCUITO ---------- */
+.circuit{min-height:100svh;justify-content:center}
+.circuit .sec-title{margin-bottom:clamp(46px,9vh,90px)}
+.circuit-flow{list-style:none;counter-reset:paso}
+.flow-step{
+  counter-increment:paso;
+  display:grid;grid-template-columns:auto auto 1fr;gap:clamp(16px,4vw,54px);
+  align-items:baseline;
+  padding:clamp(22px,4vh,40px) 0;
+  border-top:1px solid var(--line);
+  opacity:0;transform:translateX(-30px);
+  transition:opacity .8s var(--e-out),transform .8s var(--e-out);
+}
+.flow-step.seen{opacity:1;transform:none}
+.flow-key{color:var(--dim)}
+.flow-cmd{font-size:clamp(.95rem,2vw,1.5rem);color:var(--cyan);letter-spacing:.02em}
+.flow-note{color:var(--ash);font-size:.95rem;max-width:52ch}
+.circuit-stack{
+  margin-top:clamp(40px,8vh,80px);color:var(--dim);line-height:2.1;max-width:70ch;
+  text-transform:lowercase;
+}
+
+/* ---------- ACTIVACIÓN ---------- */
+.activation{text-align:left;align-items:flex-start}
+.activation-title{
+  font-size:clamp(3.4rem,13vw,12rem);margin-bottom:clamp(40px,8vh,80px);
+}
+.cmd{
+  display:inline-flex;align-items:center;gap:18px;
+  padding:clamp(18px,3vw,26px) clamp(22px,4vw,38px);
+  border:1px solid var(--line);border-radius:2px;
+  position:relative;overflow:hidden;
+  transition:border-color var(--m-ui) var(--e-out),transform var(--m-fast) var(--e-out);
+}
+.cmd::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(100deg,transparent 30%,rgba(124,58,237,.16) 50%,transparent 70%);
+  transform:translateX(-100%);transition:transform .9s var(--e-out)}
+.cmd:hover{border-color:var(--violet)}
+.cmd:hover::before{transform:translateX(100%)}
+.cmd:active{transform:scale(.985)}
+.cmd-prompt{color:var(--pulse)}
+.cmd-text{font-size:clamp(.95rem,2.4vw,1.35rem);color:var(--bone)}
+.cmd-copy{
+  font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);
+  border-left:1px solid var(--line);padding-left:18px;
+  transition:color var(--m-fast);
+}
+.cmd:hover .cmd-copy{color:var(--violet-hi)}
+.cmd.copied .cmd-copy{color:var(--pulse)}
+.activation-note{margin-top:34px;color:var(--ash);max-width:46ch}
+
+/* ---------- FOOTER ---------- */
+.footer{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  padding:56px var(--gut) 44px;border-top:1px solid var(--line);
+  color:var(--dim);font-size:.78rem;
+}
+.foot-sep{color:var(--line)}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:900px){
+  .organ{grid-template-columns:1fr;align-items:start;gap:22px}
+  .organ-flip .organ-body{order:0}
+  .flow-step{grid-template-columns:auto 1fr;grid-template-rows:auto auto}
+  .flow-note{grid-column:1/-1}
+}
+@media (max-width:600px){
+  .nav-index{display:none}
+  .hero-foot{flex-direction:column;align-items:flex-start;gap:30px}
+  .organ-num{font-size:clamp(4rem,26vw,7rem)}
+  .cmd{width:100%;justify-content:space-between}
+  .scene{padding-top:calc(var(--gut)*2.8)}
+}
+
+/* ---------- MOVIMIENTO REDUCIDO ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;
+    transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+  .ht-inner{transform:none}
+  .reveal,.flow-step,.organ .organ-name,.organ .organ-desc,.organ .organ-data{
+    opacity:1;transform:none}
+  body[data-loading]{overflow:auto;height:auto}
+}

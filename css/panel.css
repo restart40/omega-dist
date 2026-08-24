@@ -1,0 +1,97 @@
+/* ============================================================
+   OMEGA · PANEL.CSS — Estilos específicos del dashboard
+   ============================================================ */
+
+/* ---------- Loader abreviado ---------- */
+.loader { position: fixed; inset: 0; background: #030308; z-index: 10000; display: flex; align-items: center; justify-content: center; }
+.loader-inner { text-align: center; }
+.loader-word { font-family: "Cinzel", serif; font-size: clamp(2rem, 8vw, 4rem); font-weight: 700; letter-spacing: 0.4em; text-transform: uppercase; color: #D6C4B2; display: block; margin-bottom: 1.5rem; }
+.loader-bar { width: 120px; max-width: 80vw; height: 1px; background: #1A1A1A; margin: 0 auto 1rem; overflow: hidden; }
+.loader-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #CAB08A, #8B7866); transition: width 0.1s linear; }
+.loader-count { font-family: "Space Mono", monospace; font-size: 1rem; color: #8B7866; }
+.loader.done { opacity: 0; pointer-events: none; transition: opacity 0.8s; }
+body.ready .loader { display: none; }
+
+/* ---------- Cursor (reutiliza style.css, solo ajustes) ---------- */
+.cursor { pointer-events: none; position: fixed; top: 0; left: 0; z-index: 9999; mix-blend-mode: difference; }
+.cursor-dot { width: 6px; height: 6px; background: #CAB08A; border-radius: 50%; transform: translate(-50%, -50%); }
+.cursor-ring { width: 36px; height: 36px; border: 1px solid #CAB08A; border-radius: 50%; transform: translate(-50%, -50%); opacity: 0.6; transition: width 0.2s, height 0.2s, border-color 0.2s, opacity 0.2s; }
+.cursor.is-link .cursor-ring { width: 52px; height: 52px; border-color: #CAB08A; opacity: 0.9; }
+.cursor.is-hold .cursor-ring { border-color: #10B981; box-shadow: 0 0 20px rgba(16,185,129,0.4); }
+
+@media (hover: none) { .cursor { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cursor { display: none; } }
+
+/* ---------- Panel Layout ---------- */
+.panel { min-height: 100vh; background: #030308; color: #D6C4B2; font-family: "Montserrat", sans-serif; font-weight: 300; line-height: 1.6; }
+
+/* Header */
+.panel-header { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.5rem 2rem; background: rgba(13,13,13,0.9); backdrop-filter: blur(20px); border-bottom: 1px solid #1A1A1A; flex-wrap: wrap; }
+.panel-back { display: inline-flex; align-items: center; gap: 0.5rem; color: #8B7866; text-decoration: none; font-family: "Montserrat", sans-serif; font-weight: 400; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s, gap 0.2s; }
+.panel-back:hover { color: #CAB08A; gap: 0.75rem; }
+.panel-back:focus-visible { outline: 1px solid #CAB08A; outline-offset: 4px; border-radius: 2px; }
+.panel-title { font-family: "Cinzel", serif; font-size: clamp(1.25rem, 4vw, 2rem); font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: #FAF7F2; margin: 0; }
+.panel-status { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: #8B7866; font-family: "Space Mono", monospace; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: #8B7866; transition: background 0.3s, box-shadow 0.3s; }
+.status-dot.live { background: #10B981; box-shadow: 0 0 12px rgba(16,185,129,0.6); }
+.status-dot.partial { background: #CAB08A; box-shadow: 0 0 12px rgba(202,176,138,0.5); }
+.status-dot.offline { background: #EF4444; box-shadow: 0 0 12px rgba(239,68,68,0.5); }
+.status-dot.warn { background: #F59E0B; box-shadow: 0 0 12px rgba(245,158,11,0.5); }
+
+/* Organism Section */
+.panel-organism { position: relative; min-height: 320px; max-height: 45vh; display: flex; align-items: center; justify-content: center; padding: 2rem; }
+.organism-canvas { width: 100%; height: 100%; max-width: 900px; max-height: 400px; display: block; }
+.organism-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.organism-core-label { font-family: "Cinzel", serif; font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase; color: rgba(202,176,138,0.5); text-shadow: 0 0 20px rgba(202,176,138,0.3); }
+
+/* Grid de Servicios */
+.panel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; padding: 2rem; max-width: 1400px; margin: 0 auto; }
+
+.service-plate { background: linear-gradient(180deg, rgba(26,26,26,0.9), rgba(13,13,13,0.95)); border: 1px solid #1A1A1A; border-radius: 8px; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s; position: relative; overflow: hidden; }
+.service-plate::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, #CAB08A, transparent); opacity: 0; transition: opacity 0.3s; }
+.service-plate:hover { border-color: #2A2A2A; transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+.service-plate:hover::before { opacity: 1; }
+.service-plate.live { border-color: rgba(16,185,129,0.3); }
+.service-plate.live::before { background: linear-gradient(90deg, transparent, #10B981, transparent); opacity: 1; }
+.service-plate.warn { border-color: rgba(245,158,11,0.3); }
+.service-plate.offline { border-color: rgba(239,68,68,0.2); opacity: 0.7; }
+
+.service-header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.service-name { font-family: "Cinzel", serif; font-size: 1.1rem; font-weight: 600; letter-spacing: 0.05em; color: #FAF7F2; }
+.service-port { font-family: "Space Mono", monospace; font-size: 0.8rem; color: #8B7866; }
+
+.service-meta { display: flex; flex-direction: column; gap: 0.35rem; }
+.service-desc { font-size: 0.8rem; color: #8B7866; }
+.service-badge { align-self: flex-start; font-family: "Space Mono", monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.15rem 0.5rem; border-radius: 2px; background: rgba(202,176,138,0.1); color: #CAB08A; border: 1px solid rgba(202,176,138,0.2); }
+.service-badge.warning { background: rgba(245,158,11,0.1); color: #F59E0B; border-color: rgba(245,158,11,0.2); }
+
+.service-status { display: flex; align-items: center; gap: 0.5rem; padding-top: 0.5rem; border-top: 1px solid rgba(202,176,138,0.1); }
+.status-indicator { width: 8px; height: 8px; border-radius: 50%; background: #8B7866; flex-shrink: 0; transition: background 0.3s, box-shadow 0.3s; }
+.status-indicator[data-state="checking"] { background: #CAB08A; animation: pulse 1.5s infinite; }
+.status-indicator[data-state="live"] { background: #10B981; box-shadow: 0 0 8px rgba(16,185,129,0.6); }
+.status-indicator[data-state="warn"] { background: #F59E0B; box-shadow: 0 0 8px rgba(245,158,11,0.5); }
+.status-indicator[data-state="offline"] { background: #EF4444; box-shadow: 0 0 8px rgba(239,68,68,0.5); }
+@keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.85); } }
+.status-text { font-family: "Space Mono", monospace; font-size: 0.7rem; color: #8B7866; }
+
+.service-link { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; margin-top: auto; padding: 0.6rem 1rem; font-family: "Montserrat", sans-serif; font-weight: 400; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: #8B7866; text-decoration: none; border: 1px solid rgba(202,176,138,0.3); border-radius: 4px; transition: all 0.2s; }
+.service-link:hover { color: #030308; background: #CAB08A; border-color: #CAB08A; }
+.service-link:focus-visible { outline: 1px solid #CAB08A; outline-offset: 2px; }
+
+/* Footer */
+.panel-footer { text-align: center; padding: 2rem; color: #8B7866; font-size: 0.75rem; border-top: 1px solid #1A1A1A; }
+.panel-hint { margin-top: 0.5rem; color: #4A4A4A; font-family: "Space Mono", monospace; font-size: 0.65rem; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .panel-header { padding: 1rem; flex-direction: column; align-items: flex-start; }
+  .panel-title { order: -1; }
+  .panel-grid { padding: 1rem; grid-template-columns: 1fr; }
+  .panel-organism { min-height: 240px; max-height: 35vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-indicator[data-state="checking"] { animation: none; }
+  .service-plate { transition: none; }
+  .service-link { transition: none; }
+}
